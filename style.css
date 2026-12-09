@@ -1,0 +1,502 @@
+
+/* =========================
+   Grundinställningar
+   Mobile First
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f8f8f6;
+    color: #252525;
+    line-height: 1.6;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: 92%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* =========================
+   Header och navigation
+========================= */
+
+header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e8e8e8;
+    padding: 16px 0;
+}
+
+.header-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #263d35;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+nav a {
+    color: #444;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #668b70;
+}
+
+/* =========================
+   Välkomstsektion
+========================= */
+
+.hero {
+    background-color: #e8eee8;
+    padding: 35px 15px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: 28px;
+    color: #263d35;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    color: #626b64;
+    font-size: 15px;
+}
+
+/* =========================
+   Huvudlayout
+========================= */
+
+.shop-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
+    margin-bottom: 45px;
+}
+
+/* =========================
+   Sidofilter
+========================= */
+
+.sidebar {
+    background-color: #ffffff;
+    padding: 20px;
+    border: 1px solid #e8e8e8;
+    border-radius: 12px;
+}
+
+.sidebar h2 {
+    font-size: 20px;
+    margin-bottom: 18px;
+    color: #263d35;
+}
+
+.filter-section {
+    margin-bottom: 22px;
+}
+
+.filter-section h3 {
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.category-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.category-list label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #555;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.category-list input {
+    accent-color: #668b70;
+}
+
+.price-filter {
+    width: 100%;
+    accent-color: #668b70;
+}
+
+select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    background-color: #fff;
+    color: #333;
+}
+
+.reset-button {
+    width: 100%;
+    padding: 12px;
+    background-color: #edf2ed;
+    color: #365541;
+    border-radius: 7px;
+}
+
+.reset-button:hover {
+    background-color: #dce8dd;
+}
+
+/* =========================
+   Produktsektion
+========================= */
+
+.products-section h2 {
+    font-size: 22px;
+    margin-bottom: 18px;
+    color: #263d35;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.product-card {
+    background-color: #ffffff;
+    border: 1px solid #e8e8e8;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.07);
+}
+
+.product-card img {
+    width: 100%;
+    height: 145px;
+    object-fit: contain;
+    padding: 12px;
+    background-color: #f5f6f3;
+}
+
+.product-info {
+    padding: 12px;
+}
+
+.product-info h3 {
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.product-info p {
+    color: #777;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.product-price {
+    display: block;
+    font-size: 17px;
+    font-weight: bold;
+    color: #365541;
+    margin-bottom: 12px;
+}
+
+.add-button {
+    width: 100%;
+    padding: 10px 8px;
+    background-color: #365541;
+    color: #ffffff;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+.add-button:hover {
+    background-color: #263d35;
+}
+
+/* =========================
+   Laddning och meddelanden
+========================= */
+
+.loading,
+.error-message,
+.empty-message {
+    padding: 20px;
+    text-align: center;
+    color: #666;
+}
+
+.error-message {
+    color: #b83232;
+}
+
+/* =========================
+   Varukorg
+========================= */
+
+.cart-section {
+    background-color: #ffffff;
+    padding: 20px;
+    border: 1px solid #e8e8e8;
+    border-radius: 12px;
+    margin-bottom: 45px;
+}
+
+.cart-section h2 {
+    color: #263d35;
+    margin-bottom: 18px;
+    font-size: 21px;
+}
+
+.cart-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-item h3 {
+    font-size: 15px;
+}
+
+.cart-item p {
+    color: #666;
+    font-size: 13px;
+}
+
+.cart-item button {
+    background-color: #f2e8e5;
+    color: #9a4035;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+.cart-total {
+    text-align: right;
+    font-size: 19px;
+    font-weight: bold;
+    margin: 22px 0;
+}
+
+.cart-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.checkout-button,
+.clear-cart-button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 7px;
+}
+
+.checkout-button {
+    background-color: #365541;
+    color: #fff;
+}
+
+.clear-cart-button {
+    background-color: #eee;
+    color: #444;
+}
+
+/* =========================
+   Bekräftelsefönster
+========================= */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.modal-content {
+    background-color: #fff;
+    width: 100%;
+    max-width: 450px;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.modal-content h2 {
+    color: #365541;
+    margin-bottom: 15px;
+}
+
+.modal-content button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    background-color: #365541;
+    color: #fff;
+    border-radius: 7px;
+}
+
+/* =========================
+   Footer
+========================= */
+
+footer {
+    background-color: #263d35;
+    color: #fff;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+footer p {
+    font-size: 13px;
+    color: #e0e8e1;
+}
+
+/* =========================
+   Surfplatta
+========================= */
+
+@media (min-width: 700px) {
+
+    .header-content {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    nav {
+        gap: 22px;
+    }
+
+    .hero {
+        padding: 45px 25px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .shop-layout {
+        grid-template-columns: 220px 1fr;
+        gap: 25px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .product-card img {
+        height: 190px;
+    }
+
+    .cart-item {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .cart-actions {
+        flex-direction: row;
+        justify-content: flex-end;
+    }
+
+    .checkout-button,
+    .clear-cart-button {
+        width: auto;
+    }
+}
+
+/* =========================
+   Datorskärm
+========================= */
+
+@media (min-width: 1024px) {
+
+    .hero {
+        padding: 55px 30px;
+        margin-bottom: 40px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .shop-layout {
+        grid-template-columns: 250px 1fr;
+        gap: 35px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    .product-card img {
+        height: 210px;
+    }
+
+    .product-info {
+        padding: 18px;
+    }
+
+    .product-info h3 {
+        font-size: 16px;
+    }
+
+    .product-info p {
+        font-size: 14px;
+    }
+
+    .product-price {
+        font-size: 19px;
+    }
+
+    .add-button {
+        font-size: 15px;
+    }
+}
