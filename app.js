@@ -1,5 +1,5 @@
 /*
- * Gröna Butiken
+ * Dollar store
  * API-anrop, state, rendering och händelser hålls åtskilda.
  */
 
@@ -32,9 +32,7 @@ const state = {
     cart: []
 };
 
-/* =========================
-   API
-========================= */
+/* API */
 
 async function fetchProducts() {
     showLoading(true);
@@ -63,9 +61,7 @@ async function fetchProducts() {
     }
 }
 
-/* =========================
-   State och produktbearbetning
-========================= */
+/* State och produktbearbetning */
 
 function getVisibleProducts() {
     // filter() skapar en ny array. Originalarrayen state.products ändras inte.
@@ -127,9 +123,7 @@ function formatCategory(category) {
         .join(" ");
 }
 
-/* =========================
-   Rendering: produkter
-========================= */
+/* Rendering: produkter */
 
 function renderProducts() {
     const products = getVisibleProducts();
@@ -179,9 +173,7 @@ function renderProducts() {
     });
 }
 
-/* =========================
-   State: varukorg
-========================= */
+/* State: varukorg */
 
 function addToCart(productId) {
     const existingItem = state.cart.find(item => item.id === productId);
@@ -243,9 +235,7 @@ function getCartTotal() {
     }, 0);
 }
 
-/* =========================
-   Rendering: varukorg
-========================= */
+/* Rendering: varukorg */
 
 function renderCart() {
     elements.cartItems.replaceChildren();
@@ -316,9 +306,7 @@ function createQuantityButton(text, label, onClick) {
     return button;
 }
 
-/* =========================
-   Beställning och hjälpfunktioner
-========================= */
+/* Beställning och hjälpfunktioner */
 
 function checkout() {
     if (state.cart.length === 0) {
@@ -354,9 +342,7 @@ function hideError() {
     elements.errorMessage.textContent = "";
 }
 
-/* =========================
-   Händelser
-========================= */
+/* Händelser */
 
 function setupEventListeners() {
     elements.categoryFilter.addEventListener("change", event => {
@@ -381,9 +367,7 @@ function setupEventListeners() {
     elements.checkoutButton.addEventListener("click", checkout);
 }
 
-/* =========================
-   Starta applikationen
-========================= */
+/* Starta applikationen */
 
 function init() {
     setupEventListeners();
