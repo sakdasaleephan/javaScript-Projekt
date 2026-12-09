@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Handla produkter enkelt i vår webbutik.">
+    <title>Min Butik | Handla enkelt</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-container">
+            <a href="#" class="logo">MIN BUTIK</a>
+
+            <nav class="main-navigation" aria-label="Huvudmeny">
+                <a href="#products">Produkter</a>
+                <a href="#categories">Kategorier</a>
+                <a href="#about">Om oss</a>
+            </nav>
+
+            <button class="cart-button" id="cart-toggle" type="button" aria-label="Visa varukorg">
+                Varukorg <span id="cart-count">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="main-container">
+
+        <!-- Welcome section -->
+        <section class="welcome-section">
+            <div>
+                <p class="eyebrow">VÄLKOMMEN TILL VÅR BUTIK</p>
+                <h1>Hitta dina favoriter</h1>
+                <p class="welcome-text">
+                    Upptäck vårt sortiment och hitta produkter
+                    som passar just dig.
+                </p>
+            </div>
+        </section>
+
+        <!-- Shop layout -->
+        <div class="shop-layout">
+
+            <!-- Sidebar filters -->
+            <aside class="filter-sidebar" id="categories">
+
+                <h2>Filtrera produkter</h2>
+
+                <!-- Category filter -->
+                <section class="filter-section">
+                    <h3>Kategorier</h3>
+
+                    <label class="filter-option">
+                        <input type="radio" name="category" value="all" checked>
+                        Alla produkter
+                    </label>
+
+                    <div id="category-list">
+                        <!-- Categories are added with JavaScript -->
+                    </div>
+                </section>
+
+                <!-- Price filter -->
+                <section class="filter-section">
+                    <h3>Pris</h3>
+
+                    <label for="price-filter">
+                        Högsta pris: <span id="price-value">1000</span> kr
+                    </label>
+
+                    <input type="range" id="price-filter" min="0" max="1000" value="1000">
+                </section>
+
+                <!-- Sorting -->
+                <section class="filter-section">
+                    <h3>Sortera efter</h3>
+
+                    <select id="sort-select">
+                        <option value="default">Standard</option>
+                        <option value="price-low">Lägsta pris</option>
+                        <option value="price-high">Högsta pris</option>
+                        <option value="name">Namn A–Ö</option>
+                        <option value="rating">Högst betyg</option>
+                    </select>
+                </section>
+
+                <button type="button" id="reset-filters" class="reset-button">
+                    Rensa filter
+                </button>
+            
+            </aside>
+
+            <!-- Product section -->
+            <section class="product-section" id="products">
+
+                <div class="product-heading">
+                    <div>
+                        <h2>Alla produkter</h2>
+                        <p id="product-count">Visar produkter</p>
+                    </div>
+
+                    <label class="mobile-sort">
+                        Sortera:
+                        <select id="mobile-sort-select">
+                            <option value="default">Standard</option>
+                            <option value="price-low">Lägsta pris</option>
+                            <option value="price-high">Högsta pris</option>
+                            <option value="name">Namn A–Ö</option>
+                            <option value="rating">Högst betyg</option>
+                        </select>
+                    </label>
+                </div>
+
+
+                <!-- Loading message -->
+                <p id="loading-message" class="status-message">
+                    Hämtar produkter...
+                </p>
+
+
+                <!-- Error message -->
+                <p id="error-message" class="status-message error-message" hidden>
+                    Det gick inte att hämta produkterna.
+                    Försök igen senare.
+                </p>
+
+                <!-- Empty results message -->
+                <p id="empty-message" class="status-message" hidden>
+                    Inga produkter hittades.
+                </p>
+
+                <!-- Products are added with JavaScript -->
+                <div class="product-grid" id="product-grid">
+
+                </div>
+
+            </section>
+        </div>
+
+    </main>
+
+
+    <!-- Shopping cart -->
+    <section class="cart-section" id="shopping-cart" aria-labelledby="cart-heading">
+
+        <div class="cart-header">
+            <h2 id="cart-heading">Din varukorg</h2>
+
+            <button type="button" id="close-cart" class="close-button" aria-label="Stäng varukorgen">
+                ×
+            </button>
+        </div>
+
+        <!-- Cart items are added with JavaScript -->
+        <div id="cart-items" class="cart-items">
+
+            <p class="empty-cart">
+                Din varukorg är tom.
+            </p>
+
+        </div>
+
+        <!-- Cart summary -->
+        <div class="cart-summary">
+
+            <div class="cart-total">
+                <span>Totalt:</span>
+                <strong id="cart-total">0 kr</strong>
+            </div>
+
+            <button type="button" id="checkout-button" class="checkout-button" disabled>
+                Gå till kassan
+            </button>
+
+            <button type="button" id="clear-cart" class="clear-cart-button">
+                Töm varukorgen
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- Checkout confirmation -->
+    <div class="modal-overlay" id="checkout-modal" hidden>
+
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="checkout-heading">
+
+            <button type="button" id="close-modal" class="close-button" aria-label="Stäng">
+                ×
+            </button>
+
+            <h2 id="checkout-heading">Tack för din beställning!</h2>
+
+            <p>
+                Din beställning har registrerats.
+                Tack för att du handlar hos oss!
+            </p>
+
+            <button type="button" id="continue-shopping" class="checkout-button">
+                Fortsätt handla
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- Footer -->
+    <footer class="site-footer" id="about">
+
+        <div class="footer-container">
+
+            <div>
+                <h2>MIN BUTIK</h2>
+                <p>En enkel och smidig shoppingupplevelse.</p>
+            </div>
+
+            <div>
+                <h3>Information</h3>
+                <p>Om oss</p>
+                <p>Kontakta oss</p>
+                <p>Köpvillkor</p>
+            </div>
+
+            <div>
+                <h3>Kundservice</h3>
+                <p>Vi hjälper dig gärna!</p>
+                <p>kundservice@minbutik.se</p>
+            </div>
+
+        </div>
+
+        <p class="copyright">
+            © 2026 Min Butik. Alla rättigheter förbehållna.
+        </p>
+
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
