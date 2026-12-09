@@ -1,4 +1,4 @@
-testtest/*
+/*
  * Gröna Butiken
  * API-anrop, state, rendering och händelser hålls åtskilda.
  */
@@ -42,24 +42,23 @@ async function fetchProducts() {
 
     try {
         const response = await fetch(API_URL);
-
         if (!response.ok) {
             throw new Error(`API-förfrågan misslyckades (${response.status}).`);
         }
-
         const data = await response.json();
 
         if (!data.products || !Array.isArray(data.products)) {
             throw new Error("API-svaret innehöll ingen giltig produktlista.");
         }
-
         state.products = data.products;
         populateCategoryFilter(state.products);
         renderProducts();
-    } catch (error) {
+    } 
+    catch (error) {
         console.error("Kunde inte hämta produkter:", error);
         showError("Det gick inte att hämta produkterna. Kontrollera din internetanslutning och försök igen.");
-    } finally {
+    } 
+    finally {
         showLoading(false);
     }
 }
@@ -71,8 +70,7 @@ async function fetchProducts() {
 function getVisibleProducts() {
     // filter() skapar en ny array. Originalarrayen state.products ändras inte.
     let visibleProducts = state.products.filter(product => {
-        return state.selectedCategory === "all" ||
-            product.category === state.selectedCategory;
+        return state.selectedCategory === "all" || product.category === state.selectedCategory;
     });
 
     // sort() muterar arrayen, därför sorterar vi en kopia.
@@ -190,9 +188,10 @@ function addToCart(productId) {
 
     if (existingItem) {
         existingItem.quantity += 1;
-    } else {
+    } 
+    else {
         const product = state.products.find(item => item.id === productId);
-
+        
         if (!product) return;
 
         state.cart.push({ ...product, quantity: 1 });
