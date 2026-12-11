@@ -310,7 +310,7 @@ function createQuantityButton(text, label, onClick) {
 
 function checkout() {
     if (state.cart.length === 0) {
-        elements.cartMessage.textContent = "Din varukorg är tom. Lägg till en produkt innan du beställer.";
+        elements.cartMessage.textContent = "Din varukorg är tom. Lägg ";
         return;
     }
 
