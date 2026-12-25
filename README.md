@@ -1,4 +1,4 @@
-# Gröna Butiken – examensprojekt
+# Dollar store – examensprojekt
 
 En responsiv webbshop byggd med HTML, CSS och JavaScript. Produkterna hämtas från DummyJSON API.
 
@@ -15,7 +15,7 @@ API: https://dummyjson.com/products?limit=0
 
 - `index.html` – sidans semantiska struktur och innehåll.
 - `style.css` – utseende och responsiv Mobile First-layout.
-- `script.js` – API-anrop, state, filtrering, sortering, varukorg och DOM-rendering.
+- `app.js` – API-anrop, state, filtrering, sortering, varukorg och DOM-rendering.
 
 ## Funktioner
 
