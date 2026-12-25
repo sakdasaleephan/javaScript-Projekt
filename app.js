@@ -32,7 +32,7 @@ const state = {
     cart: []
 };
 
-/* API */
+/* API fetch*/
 
 async function fetchProducts() {
     showLoading(true);
