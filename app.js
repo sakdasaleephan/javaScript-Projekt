@@ -122,6 +122,7 @@ function formatCategory(category) {
         .map(word => word.charAt(0).toUpperCase() + word.slice(1))
         .join(" ");
 }
+//Exempelvis blir skin-care -> Skin Care
 
 /* Rendering: produkter */
 
